@@ -21,7 +21,8 @@ var sampleRate = 44100;
 // Instantiate the object that will actually generate our noise. 
 var generator = new WhiteNoise(sampleRate);
 
-// Create the noise given the specified arguments (as 32-bit floating-point samples).
+// Create the noise given the specified arguments
+// (as 32-bit floating-point samples).
 var samples = generator.Generate32Bit(duration, amplitude);
 ```
 
@@ -35,7 +36,7 @@ using WavDotNet.Core;
 var samples = GetMyAwesomeSamples();
 
 // The path to wherever we want our file (it is strongly recommended
-// to use System.IO.Path.Combine() to concatenate to parts of a file path). 
+// to use System.IO.Path.Combine() to concatenate parts of a file path). 
 var path = @"C:\test.wav";
 
 // Specify the sample rate (samples per second) of the samples.
@@ -56,8 +57,9 @@ using (var file = new WavFileWrite<float>(path, sampleRate))
     // actually written to the file.
     file.AudioData.Add(channel);
 
-    // Calling .Flush() will cause all channels within .AudioData to be interlaced and then
-    // physically written to the file (the performance of this will depend on .WritePriority).
+    // Calling .Flush() will cause all channels within .AudioData to
+    // be interlaced and then physically written to the file (the performance
+    // of this will depend on .WritePriority).
     file.Flush();
 }
 ```
